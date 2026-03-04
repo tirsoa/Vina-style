@@ -1,0 +1,952 @@
+/* ============================================================
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tirsoa/Vina-styles@v1.0/styles/main.css">
+   Plan Estratégico Definitivo
+   Repositorio: github.com/[TU_USUARIO]/vina-valley-styles
+   Última actualización: Marzo 2026
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
+/* ============================================================
+   1. VARIABLES (DESIGN TOKENS)
+   ============================================================ */
+:root {
+    --primary: #1a3a2a;
+    --primary-light: #2d5e3f;
+    --accent: #c8a951;
+    --accent-light: #e8d48b;
+    --bg: #f8f6f1;
+    --bg-card: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #6b6b6b;
+    --border: #e0dcd4;
+    --danger: #c0392b;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --info: #2980b9;
+
+    /* Spacing tokens */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* Border radius tokens */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+
+    /* Shadow tokens */
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.06);
+    --shadow-nav: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   3. NAVBAR
+   ============================================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    padding: 0 var(--space-xl);
+    z-index: 1000;
+    box-shadow: var(--shadow-nav);
+    display: flex;
+    align-items: center;
+    height: 64px;
+}
+
+.navbar a {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #fff;
+}
+
+.navbar .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-right: var(--space-xl);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.navbar .nav-links {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   4. HERO
+   ============================================================ */
+.hero {
+    margin-top: 64px;
+    background: linear-gradient(135deg, var(--primary) 0%, #0d1f15 100%);
+    color: #fff;
+    padding: 5rem var(--space-xl) 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(200,169,81,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    position: relative;
+}
+
+.hero .company-name {
+    font-size: 1.3rem;
+    color: var(--accent);
+    font-weight: 300;
+    margin-bottom: var(--space-sm);
+    position: relative;
+    letter-spacing: 2px;
+}
+
+.hero .subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    margin-bottom: var(--space-xl);
+    position: relative;
+}
+
+.hero .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(200,169,81,0.3);
+    padding: 0.45rem var(--space-md);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent-light);
+}
+
+/* ============================================================
+   5. CONTAINER (LAYOUT PRINCIPAL)
+   ============================================================ */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-lg);
+}
+
+/* ============================================================
+   6. TABLE OF CONTENTS (TOC)
+   ============================================================ */
+.toc {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl) 2.5rem;
+    box-shadow: var(--shadow-card);
+    margin-bottom: var(--space-2xl);
+    border-left: 5px solid var(--accent);
+}
+
+.toc h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: var(--space-md);
+}
+
+.toc ol {
+    counter-reset: toc-section;
+    list-style: none;
+    padding: 0;
+    columns: 2;
+    column-gap: var(--space-xl);
+}
+
+.toc > ol > li {
+    counter-increment: toc-section;
+    margin-bottom: 0.15rem;
+    break-inside: avoid;
+}
+
+.toc > ol > li > a {
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.84rem;
+    display: block;
+    padding: 0.15rem 0;
+    transition: color 0.2s;
+}
+
+.toc > ol > li > a::before {
+    content: counter(toc-section) ". ";
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.toc > ol > li > a:hover {
+    color: var(--accent);
+}
+
+.toc ol ol {
+    counter-reset: toc-sub;
+    padding-left: var(--space-md);
+    margin-top: 0.05rem;
+}
+
+.toc ol ol li {
+    counter-increment: toc-sub;
+    margin-bottom: 0.02rem;
+}
+
+.toc ol ol li a {
+    font-weight: 400;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    transition: color 0.2s;
+}
+
+.toc ol ol li a::before {
+    content: counter(toc-section) "." counter(toc-sub) " ";
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.toc ol ol li a:hover {
+    color: var(--primary);
+}
+
+/* ============================================================
+   7. SECTIONS
+   ============================================================ */
+.section {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-card);
+    margin-bottom: var(--space-xl);
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--primary);
+    margin-bottom: var(--space-lg);
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--accent);
+}
+
+.section h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    margin: var(--space-lg) 0 0.75rem;
+}
+
+.section h4 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 1.2rem 0 var(--space-sm);
+}
+
+.section p,
+.section li {
+    font-size: 0.93rem;
+    color: var(--text);
+    margin-bottom: 0.7rem;
+}
+
+.section ul,
+.section ol {
+    padding-left: var(--space-lg);
+}
+
+.section ul li,
+.section ol li {
+    margin-bottom: 0.4rem;
+}
+
+/* ============================================================
+   8. KPI GRID & CARDS
+   ============================================================ */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-lg) 0;
+}
+
+.kpi-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: var(--radius-lg);
+    padding: 1.3rem;
+    text-align: center;
+    color: #fff;
+}
+
+.kpi-card .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--accent-light);
+}
+
+.kpi-card .kpi-label {
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    margin-top: var(--space-xs);
+}
+
+/* ============================================================
+   9. DATA TABLES (RESPONSIVE SCROLL)
+   ============================================================ */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: var(--space-lg) 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+.data-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+}
+
+.data-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.data-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.data-table td:first-child {
+    white-space: normal;
+    min-width: 160px;
+    position: sticky;
+    left: 0;
+    background: var(--bg-card);
+    z-index: 1;
+    border-right: 2px solid var(--border);
+}
+
+.data-table tr:hover td {
+    background: rgba(200,169,81,0.05);
+}
+
+.data-table tr:hover td:first-child {
+    background: rgba(200,169,81,0.08);
+}
+
+.data-table th:first-child {
+    border-radius: var(--radius-md) 0 0 0;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+
+.data-table th:last-child {
+    border-radius: 0 var(--radius-md) 0 0;
+}
+
+/* Estilos para filas con background especial — sticky fix */
+.data-table td[colspan] {
+    position: static;
+    white-space: normal;
+}
+
+/* Scroll indicator sutil (sombra a la derecha cuando hay scroll) */
+.table-wrapper {
+    background:
+        linear-gradient(to right, var(--bg-card) 30%, rgba(255,255,255,0)),
+        linear-gradient(to right, rgba(255,255,255,0), var(--bg-card) 70%)
+        0 100%,
+        radial-gradient(farthest-side at 0% 50%, rgba(0,0,0,0.08), rgba(0,0,0,0))
+        0 center,
+        radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,0.08), rgba(0,0,0,0))
+        100% center;
+    background-repeat: no-repeat;
+    background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+    background-attachment: local, local, scroll, scroll;
+}
+
+/* ============================================================
+   10. HIGHLIGHT BOXES
+   ============================================================ */
+.highlight-box {
+    background: linear-gradient(135deg, rgba(200,169,81,0.08) 0%, rgba(200,169,81,0.02) 100%);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: 1.2rem var(--space-lg);
+    margin: var(--space-lg) 0;
+}
+
+.highlight-box.danger {
+    background: linear-gradient(135deg, rgba(192,57,43,0.06) 0%, rgba(192,57,43,0.02) 100%);
+    border-left-color: var(--danger);
+}
+
+.highlight-box.success {
+    background: linear-gradient(135deg, rgba(39,174,96,0.06) 0%, rgba(39,174,96,0.02) 100%);
+    border-left-color: var(--success);
+}
+
+.highlight-box.info {
+    background: linear-gradient(135deg, rgba(41,128,185,0.06) 0%, rgba(41,128,185,0.02) 100%);
+    border-left-color: var(--info);
+}
+
+.highlight-box.warning {
+    background: linear-gradient(135deg, rgba(243,156,18,0.08) 0%, rgba(243,156,18,0.02) 100%);
+    border-left-color: var(--warning);
+}
+
+.highlight-box strong {
+    color: var(--primary);
+}
+
+/* ============================================================
+   11. PROS & CONS GRID
+   ============================================================ */
+.pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    margin: var(--space-lg) 0;
+}
+
+.pros-cons .col {
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+}
+
+.pros-cons .pros {
+    background: rgba(39,174,96,0.06);
+    border: 1px solid rgba(39,174,96,0.2);
+}
+
+.pros-cons .cons {
+    background: rgba(192,57,43,0.06);
+    border: 1px solid rgba(192,57,43,0.2);
+}
+
+.pros-cons h4 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.pros h4 { color: var(--success); }
+.cons h4 { color: var(--danger); }
+
+.pros-cons li {
+    font-size: 0.86rem;
+    margin-bottom: 0.35rem;
+}
+
+/* ============================================================
+   12. TAGS
+   ============================================================ */
+.tag {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-right: 0.3rem;
+    margin-bottom: 0.3rem;
+}
+
+.tag-green { background: rgba(39,174,96,0.12); color: var(--success); }
+.tag-red { background: rgba(192,57,43,0.12); color: var(--danger); }
+.tag-blue { background: rgba(41,128,185,0.12); color: var(--info); }
+.tag-gold { background: rgba(200,169,81,0.15); color: #8b7020; }
+
+/* ============================================================
+   13. TIMELINE
+   ============================================================ */
+.timeline {
+    position: relative;
+    padding-left: var(--space-xl);
+    margin: var(--space-lg) 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--success));
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.2rem;
+    padding-left: var(--space-lg);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.55rem;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg-card);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.timeline-item.danger::before {
+    background: var(--danger);
+    box-shadow: 0 0 0 2px var(--danger);
+}
+
+.timeline-item.success::before {
+    background: var(--success);
+    box-shadow: 0 0 0 2px var(--success);
+}
+
+.timeline-date {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timeline-item.success .timeline-date { color: var(--success); }
+.timeline-item.danger .timeline-date { color: var(--danger); }
+
+.timeline-text {
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-top: 0.15rem;
+}
+
+/* ============================================================
+   14. ENTITY GRID & CARDS
+   ============================================================ */
+.entity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-lg) 0;
+}
+
+.entity-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
+}
+
+.entity-card h4 {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: var(--space-sm);
+}
+
+.entity-card p {
+    font-size: 0.83rem;
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+}
+
+/* ============================================================
+   15. VALUATION BOX
+   ============================================================ */
+.valuation-box {
+    background: linear-gradient(135deg, rgba(26,58,42,0.04) 0%, rgba(200,169,81,0.06) 100%);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-xl);
+    padding: 1.8rem;
+    margin: var(--space-lg) 0;
+}
+
+.valuation-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--accent);
+}
+
+.val-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px dashed var(--border);
+    gap: var(--space-md);
+}
+
+.val-row:last-child {
+    border-bottom: none;
+}
+
+.val-label {
+    font-size: 0.86rem;
+    color: var(--text);
+    flex: 1;
+}
+
+.val-range {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--primary-light);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.val-total {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   16. PHASE HEADERS
+   ============================================================ */
+.phase-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-lg);
+    margin: var(--space-xl) 0 var(--space-md);
+}
+
+.phase-header h3 {
+    color: var(--accent-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.phase-header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+    margin: 0.3rem 0 0;
+}
+
+/* ============================================================
+   17. FOOTER
+   ============================================================ */
+.footer {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-xl);
+    color: var(--text-light);
+    font-size: 0.83rem;
+    border-top: 1px solid var(--border);
+    margin-top: var(--space-xl);
+}
+
+/* ============================================================
+   18. RESPONSIVE — TABLET (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Hero */
+    .hero h1 { font-size: 1.7rem; }
+    .hero .company-name { font-size: 1.1rem; }
+    .hero { padding: 3.5rem var(--space-lg) 3rem; }
+
+    /* Navbar */
+    .navbar .nav-links { display: none; }
+    .navbar { padding: 0 var(--space-md); }
+    .navbar .brand { font-size: 0.95rem; margin-right: var(--space-md); }
+
+    /* Container — reducir padding lateral */
+    .container { padding: var(--space-xl) 0.75rem; }
+
+    /* Sections */
+    .section { padding: 1.2rem; margin-bottom: var(--space-md); border-radius: var(--radius-lg); }
+    .section h2 { font-size: 1.4rem; }
+
+    /* TOC */
+    .toc { padding: 1.2rem; }
+    .toc ol { columns: 1; }
+
+    /* Grids a 1 columna */
+    .pros-cons { grid-template-columns: 1fr; }
+    .entity-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Highlight boxes */
+    .highlight-box { padding: var(--space-md) 1.2rem; }
+
+    /* Valuation box */
+    .valuation-box { padding: 1.2rem; }
+    .val-row { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+    .val-range, .val-total { text-align: left; }
+
+    /* Phase headers */
+    .phase-header { padding: 0.8rem var(--space-md); margin: var(--space-lg) 0 0.8rem; }
+    .phase-header h3 { font-size: 1.05rem; }
+
+    /* Tables — columna fija más estrecha */
+    .data-table td:first-child { min-width: 130px; }
+
+    /* Footer */
+    .footer { padding: var(--space-xl) var(--space-md); }
+}
+
+/* ============================================================
+   19. RESPONSIVE — MOBILE VERTICAL (max-width: 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+    /* Container — márgenes mínimos, contenido llega casi al borde */
+    .container { padding: var(--space-md) 0.35rem; }
+
+    /* Hero compacto */
+    .hero { padding: 2.5rem 0.8rem 2rem; }
+    .hero h1 { font-size: 1.4rem; }
+    .hero .company-name { font-size: 0.95rem; letter-spacing: 1px; }
+    .hero .subtitle { font-size: 0.85rem; margin-bottom: var(--space-lg); }
+    .hero .badge-row { flex-direction: column; align-items: center; gap: 0.5rem; }
+    .badge { font-size: 0.72rem; padding: 0.35rem 0.8rem; }
+
+    /* Navbar ultra compacto */
+    .navbar { padding: 0 0.6rem; height: 56px; }
+    .navbar .brand { font-size: 0.85rem; }
+
+    /* Sections ultra compactas */
+    .section { padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 0.75rem; }
+    .section h2 { font-size: 1.2rem; margin-bottom: var(--space-md); padding-bottom: var(--space-sm); }
+    .section h3 { font-size: 1rem; margin: var(--space-md) 0 var(--space-sm); }
+    .section h4 { font-size: 0.9rem; }
+    .section p, .section li { font-size: 0.88rem; }
+
+    /* TOC compacto */
+    .toc { padding: 0.8rem; border-radius: var(--radius-lg); }
+    .toc h2 { font-size: 1.1rem; }
+
+    /* KPI grid 1 columna */
+    .kpi-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+    .kpi-card { padding: var(--space-md) 0.8rem; }
+    .kpi-card .kpi-value { font-size: 1.4rem; }
+    .kpi-card .kpi-label { font-size: 0.68rem; }
+
+    /* TABLAS — se extienden hasta los bordes absolutos */
+    .table-wrapper {
+        margin-left: -0.35rem;
+        margin-right: -0.35rem;
+        width: calc(100% + 0.7rem);
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .data-table { min-width: 580px; font-size: 0.78rem; }
+    .data-table th { padding: 0.5rem 0.6rem; font-size: 0.65rem; }
+    .data-table td { padding: 0.45rem 0.6rem; }
+    .data-table td:first-child { min-width: 120px; font-size: 0.78rem; }
+
+    /* Highlight boxes compactas */
+    .highlight-box { padding: 0.8rem; margin: 0.8rem 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .highlight-box ul { padding-left: 1.2rem; }
+    .highlight-box li { font-size: 0.84rem; }
+
+    /* Valuation box compacta */
+    .valuation-box { padding: 0.8rem; border-radius: var(--radius-lg); }
+    .valuation-box h4 { font-size: 1rem; }
+    .val-label { font-size: 0.82rem; }
+    .val-range { font-size: 0.82rem; }
+    .val-total { font-size: 1.1rem; }
+
+    /* Phase headers compactos */
+    .phase-header { padding: 0.6rem 0.8rem; margin: var(--space-md) 0 0.6rem; border-radius: var(--radius-md); }
+    .phase-header h3 { font-size: 0.95rem; }
+    .phase-header p { font-size: 0.78rem; }
+
+    /* Entity cards compactas */
+    .entity-card { padding: 0.8rem; }
+    .entity-card h4 { font-size: 0.88rem; }
+    .entity-card p { font-size: 0.78rem; }
+
+    /* Timeline compacto */
+    .timeline { padding-left: 1.4rem; }
+    .timeline-item { padding-left: 1.2rem; margin-bottom: var(--space-md); }
+    .timeline-item::before { width: 12px; height: 12px; left: -1.35rem; }
+    .timeline-date { font-size: 0.72rem; }
+    .timeline-text { font-size: 0.82rem; }
+
+    /* Pros/cons */
+    .pros-cons .col { padding: var(--space-md); }
+    .pros-cons li { font-size: 0.82rem; }
+
+    /* Tags */
+    .tag { font-size: 0.66rem; padding: 0.15rem 0.55rem; }
+
+    /* Footer compacto */
+    .footer { padding: var(--space-xl) 0.8rem; font-size: 0.78rem; }
+}
+
+/* ============================================================
+   20. RESPONSIVE — MOBILE ULTRA PEQUEÑO (max-width: 360px)
+   ============================================================ */
+@media (max-width: 360px) {
+    .container { padding: 0.8rem 0.2rem; }
+
+    .hero { padding: 2rem 0.5rem 1.5rem; }
+    .hero h1 { font-size: 1.2rem; }
+    .hero .company-name { font-size: 0.85rem; }
+
+    .section { padding: 0.6rem; }
+    .section h2 { font-size: 1.1rem; }
+
+    .kpi-card .kpi-value { font-size: 1.2rem; }
+
+    .table-wrapper {
+        margin-left: -0.2rem;
+        margin-right: -0.2rem;
+        width: calc(100% + 0.4rem);
+    }
+
+    .data-table { min-width: 520px; font-size: 0.72rem; }
+    .data-table th { padding: 0.4rem 0.5rem; font-size: 0.6rem; }
+    .data-table td { padding: 0.35rem 0.5rem; }
+    .data-table td:first-child { min-width: 100px; }
+
+    .valuation-box { padding: 0.6rem; }
+    .highlight-box { padding: 0.6rem; }
+}
+
+/* ============================================================
+   21. LANDSCAPE MOBILE (orientación horizontal en móvil)
+   ============================================================ */
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero { padding: 2rem var(--space-lg) 1.5rem; }
+    .hero h1 { font-size: 1.5rem; }
+    .container { padding: var(--space-lg) var(--space-md); }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    .entity-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Tablas vuelven a su ancho normal en landscape */
+    .table-wrapper {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+    }
+}
+
+/* ============================================================
+   22. PRINT STYLES
+   ============================================================ */
+@media print {
+    .navbar { display: none; }
+    .hero { margin-top: 0; padding: 2rem; }
+    .container { padding: 1rem; max-width: 100%; }
+    .section { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    .table-wrapper { overflow: visible; border: none; }
+    .data-table { min-width: auto; font-size: 0.7rem; }
+    .data-table td:first-child { position: static; border-right: none; }
+    .data-table th:first-child { position: static; }
+    .highlight-box { page-break-inside: avoid; }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ============================================================
+   23. UTILITY CLASSES
+   ============================================================ */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+.text-warning { color: var(--warning); }
+.text-info { color: var(--info); }
+.text-accent { color: var(--accent); }
+.text-muted { color: var(--text-light); }
+.font-bold { font-weight: 700; }
+.font-playfair { font-family: 'Playfair Display', serif; }
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: var(--space-md); }
+.mb-2 { margin-bottom: var(--space-xl); }
+.pt-0 { padding-top: 0; }
+.hidden { display: none; }
